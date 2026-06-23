@@ -1,0 +1,53 @@
+﻿import pygame
+import sys
+
+pygame.init()
+
+WIDTH, HEIGHT = 640, 640
+ROWS, COLS = 8, 8
+SQ_SIZE = WIDTH // COLS
+
+WHITE = (255, 255, 255)
+GRAY = (100, 100, 100)
+
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Chess Board")
+
+# Initial Chess Board
+board = [
+    ["r","n","b","q","k","b","n","r"],
+    ["p","p","p","p","p","p","p","p"],
+    [" "," "," "," "," "," "," "," "],
+    [" "," "," "," "," "," "," "," "],
+    [" "," "," "," "," "," "," "," "],
+    [" "," "," "," "," "," "," "," "],
+    ["P","P","P","P","P","P","P","P"],
+    ["R","N","B","Q","K","B","N","R"]
+]
+
+font = pygame.font.SysFont(None, 40)
+
+def draw_board():
+    for row in range(ROWS):
+        for col in range(COLS):
+            color = WHITE if (row + col) % 2 == 0 else GRAY
+            pygame.draw.rect(screen, color,
+                             (col * SQ_SIZE, row * SQ_SIZE, SQ_SIZE, SQ_SIZE))
+
+def draw_pieces():
+    for row in range(ROWS):
+        for col in range(COLS):
+            piece = board[row][col]
+            if piece != " ":
+                text = font.render(piece, True, (255, 0, 0))
+                screen.blit(text, (col * SQ_SIZE + 20, row * SQ_SIZE + 20))
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+
+    draw_board()
+    draw_pieces()
+    pygame.display.update()
